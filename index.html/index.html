@@ -1,0 +1,270 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Калькулятор полной стоимости жизни в доме — Надежда Яковенко</title>
+<style>
+:root{--wine:#6f1831;--wine2:#4d1022;--gold:#c7a35a;--gold2:#ead9ae;--cream:#fbf8f2;--ink:#2c2527;--muted:#766d70;--ok:#3f7358;--warn:#a16d18;--bad:#9a3c46;--card:#fff;}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(135deg,#f8f2e9,#fff 45%,#f4e8eb);color:var(--ink)}
+.wrap{max-width:980px;margin:auto;padding:22px}.hero{background:linear-gradient(135deg,var(--wine2),var(--wine));color:#fff;border-radius:28px;padding:34px;box-shadow:0 18px 60px #5b15252b;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:250px;height:250px;border:1px solid #d8b76d55;border-radius:50%;right:-80px;top:-100px}.eyebrow{color:var(--gold2);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:12px}.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.02;margin:10px 0 12px;max-width:760px}.hero p{font-size:18px;line-height:1.5;max-width:760px;margin:0;color:#f5e9ed}.gold{color:#f0cf83}.brand{margin-top:22px;font-size:14px;color:#efd8df}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.card{background:var(--card);border:1px solid #eadfdf;border-radius:22px;padding:24px;box-shadow:0 10px 30px #43101c10}.card h2{color:var(--wine);font-size:22px;margin:0 0 16px}.field{margin:14px 0}.field label{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:14px;margin-bottom:7px}.hint{font-weight:500;color:var(--muted);font-size:12px}.inputrow{display:flex;align-items:center;border:1px solid #ddd1d3;border-radius:13px;background:#fff;overflow:hidden}.inputrow input,.inputrow select{width:100%;border:0;outline:0;padding:13px 14px;font-size:16px;background:transparent}.unit{padding-right:13px;color:#77686c;font-weight:700}.checkrow{display:flex;gap:10px;align-items:flex-start;background:var(--cream);padding:12px;border-radius:12px;margin:10px 0}.checkrow input{margin-top:3px}.btn{border:0;border-radius:14px;padding:15px 18px;font-weight:800;font-size:16px;cursor:pointer;text-decoration:none;text-align:center;display:inline-flex;align-items:center;justify-content:center;gap:8px}.primary{background:linear-gradient(135deg,var(--wine),var(--wine2));color:#fff}.goldbtn{background:linear-gradient(135deg,#d8b66c,#b88f3f);color:#321f0d}.ghost{border:1px solid #cdb9bd;background:#fff;color:var(--wine)}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.result{margin-top:18px}.resultTop{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.big{font-size:42px;font-weight:900;color:var(--wine);line-height:1}.sub{color:var(--muted);margin-top:7px}.metric{display:flex;justify-content:space-between;gap:15px;padding:11px 0;border-bottom:1px solid #eee3e5}.metric b{color:var(--wine)}.status{border-radius:16px;padding:15px;margin-top:14px;font-weight:700}.ok{background:#eaf4ee;color:var(--ok)}.warn{background:#fff3da;color:#7c5715}.bad{background:#fae8ea;color:var(--bad)}.expert{background:linear-gradient(135deg,#fff8e9,#fff);border:1px solid #dfc27d;border-radius:18px;padding:18px;margin-top:16px}.expert h3{margin:0 0 8px;color:var(--wine)}.expert p{margin:6px 0;line-height:1.5}.small{font-size:12px;color:var(--muted);line-height:1.5}.saveCard{position:fixed;left:-99999px;top:0;width:1080px;height:1350px;background:#fbf8f2;padding:70px;color:#2c2527}.saveHead{background:linear-gradient(135deg,#4d1022,#6f1831);color:#fff;border-radius:34px;padding:52px}.saveHead h2{font-size:54px;margin:10px 0}.saveHead p{font-size:24px;color:#f2d8df}.saveBody{padding:42px 18px}.saveBig{font-size:72px;font-weight:900;color:#6f1831}.saveLine{display:flex;justify-content:space-between;border-bottom:2px solid #e8dcdd;padding:18px 0;font-size:27px}.saveFoot{margin-top:35px;border:2px solid #c7a35a;border-radius:24px;padding:28px;font-size:23px;line-height:1.5}.pill{display:inline-block;padding:6px 10px;border-radius:999px;background:#f5e8eb;color:var(--wine);font-weight:800;font-size:12px}.footer{text-align:center;color:#7d7074;font-size:12px;padding:25px 10px 10px}@media(max-width:760px){.grid,.resultTop{grid-template-columns:1fr}.hero{padding:26px}.card{padding:19px}.wrap{padding:12px}.big{font-size:36px}.actions .btn{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section class="hero">
+<div class="eyebrow">Интерактивный калькулятор</div>
+<h1>Какой дом вы <span class="gold">реально</span> можете себе позволить?</h1>
+<p>Посчитайте не только ипотечный платёж, но и полную ежемесячную стоимость жизни в собственном доме: отопление, электричество, вода, септик, участок и резерв на обслуживание.</p>
+<div class="brand">Надежда Яковенко • эксперт по загородной недвижимости • @NadezhdaRealtor</div>
+</section>
+
+<div class="grid">
+<section class="card">
+<h2>1. Покупка дома</h2>
+<div class="field"><label>Стоимость дома <span class="hint">цена объекта</span></label><div class="inputrow"><input id="price" type="number" value="12000000" min="1000000" step="100000"><span class="unit">₽</span></div></div>
+<div class="field"><label>Первоначальный взнос <span class="hint">минимум по программе — от 20,1%</span></label><div class="inputrow"><input id="down" type="number" value="2400000" min="0" step="100000"><span class="unit">₽</span></div></div>
+<div class="field"><label>Ставка <span class="hint">по умолчанию 6%</span></label><div class="inputrow"><input id="rate" type="number" value="6" min="0.1" max="30" step="0.1"><span class="unit">%</span></div></div>
+<div class="field"><label>Срок кредита</label><div class="inputrow"><input id="years" type="number" value="30" min="1" max="30"><span class="unit">лет</span></div></div>
+<div class="field"><label>Доход семьи в месяц <span class="hint">для оценки нагрузки</span></label><div class="inputrow"><input id="income" type="number" value="250000" min="0" step="10000"><span class="unit">₽</span></div></div>
+<div class="checkrow"><input id="region" type="checkbox" checked><label for="region"><b>Покупка в Свердловской области</b><br><span class="small">Для расчёта проверяем льготный лимит кредита 6 млн ₽.</span></label></div>
+</section>
+
+<section class="card">
+<h2>2. Жизнь в доме</h2>
+<div class="field"><label>Площадь дома <span class="hint">расходы пересчитаются автоматически</span></label><div class="inputrow"><input id="area" type="number" value="120" min="30" step="5"><span class="unit">м²</span></div></div>
+<div class="field"><label>Отопление</label><div class="inputrow"><select id="heat"><option value="electric">Электрокотёл</option><option value="gas">Газ</option><option value="other">Другое</option></select></div></div>
+<div class="field"><label>Электричество + отопление <span class="hint">расчёт зависит от площади</span></label><div class="inputrow"><input id="energy" type="number" value="9000" min="0" step="500"><span class="unit">₽</span></div></div>
+<div class="field"><label>Вода / обслуживание скважины</label><div class="inputrow"><input id="water" type="number" value="700" min="0" step="100"><span class="unit">₽</span></div></div>
+<div class="field"><label>Септик / канализация</label><div class="inputrow"><input id="septic" type="number" value="1200" min="0" step="100"><span class="unit">₽</span></div></div>
+<div class="field"><label>Участок, снег, мелкие работы</label><div class="inputrow"><input id="yard" type="number" value="2500" min="0" step="500"><span class="unit">₽</span></div></div>
+<div class="field"><label>Резерв на обслуживание дома <span class="hint">расчёт зависит от площади</span></label><div class="inputrow"><input id="reserve" type="number" value="4000" min="0" step="500"><span class="unit">₽</span></div></div>
+<div class="actions"><button class="btn primary" id="calcBtn" type="button">Рассчитать мой бюджет</button></div>
+</section>
+</div>
+
+<section class="card result" id="result">
+<div class="resultTop">
+<div>
+<span class="pill">ВАШ РЕЗУЛЬТАТ</span>
+<h2 style="margin-top:10px">Полная стоимость жизни в доме</h2>
+<div class="big" id="totalMonth">—</div><div class="sub">в месяц, включая ипотеку и содержание</div>
+<div class="metric"><span>Ипотечный платёж</span><b id="mortgage">—</b></div>
+<div class="metric"><span>Содержание дома</span><b id="running">—</b></div>
+<div class="metric"><span>За год</span><b id="annual">—</b></div>
+<div class="metric"><span>Доля семейного дохода</span><b id="burden">—</b></div>
+<div id="comfort" class="status warn">Заполните данные и нажмите «Рассчитать».</div>
+</div>
+<div>
+<div class="expert">
+<h3>Важная проверка до задатка</h3>
+<p id="programCheck">Калькулятор проверит, укладывается ли необходимая сумма кредита в льготный лимит семейной ипотеки.</p>
+</div>
+<div class="expert">
+<h3>Почему одной цифры недостаточно?</h3>
+<p>Даже если ежемесячный платёж комфортный, нужно проверить сам дом, застройщика, документы, схему сделки и то, подходит ли конкретный объект под требования банка и программы.</p>
+<p><b>Моя задача — не просто показать дома, а помочь выбрать вариант, который подходит вашей семье и по бюджету, и по качеству.</b></p>
+</div>
+</div>
+</div>
+<div class="actions">
+<button class="btn goldbtn" id="downloadBtn" type="button">↓ Скачать расчёт картинкой</button>
+<a class="btn primary" href="https://t.me/m/Fqnej-9qNDdi" target="_blank" rel="noopener">Подобрать мне дом →</a>
+<a class="btn ghost" href="https://t.me/m/Fqnej-9qNDdi" target="_blank" rel="noopener">Уже нашёл дом — хочу проверить</a>
+</div>
+<p class="small" style="margin-top:14px">Расчёт ориентировочный и не является офертой, одобрением банка или финансовой рекомендацией. Фактическая ставка, платёж, страхование, требования к объекту и доступность программы определяются банком и действующими условиями программы. Расходы на содержание зависят от конкретного дома и образа жизни семьи.</p>
+</section>
+<div class="footer">Надежда Яковенко • эксперт по загородной недвижимости • Telegram: @NadezhdaRealtor</div>
+</div>
+
+<div class="saveCard" id="saveCard">
+<div class="saveHead"><div style="color:#ead9ae;font-weight:800;letter-spacing:.08em">МОЙ РАСЧЁТ • СЕМЕЙНАЯ ИПОТЕКА</div><h2>Сколько будет стоить жизнь в моём доме?</h2><p>Полная картина: ипотека + ежемесячное содержание</p></div>
+<div class="saveBody">
+<div style="font-size:24px;color:#766d70">ИТОГО В МЕСЯЦ</div><div class="saveBig" id="sTotal">—</div>
+<div class="saveLine"><span>Стоимость дома</span><b id="sPrice">—</b></div>
+<div class="saveLine"><span>Первоначальный взнос</span><b id="sDown">—</b></div>
+<div class="saveLine"><span>Нужная сумма кредита</span><b id="sLoan">—</b></div>
+<div class="saveLine"><span>Ипотечный платёж</span><b id="sMortgage">—</b></div>
+<div class="saveLine"><span>Содержание дома</span><b id="sRunning">—</b></div>
+<div class="saveLine"><span>Доля семейного дохода</span><b id="sBurden">—</b></div>
+<div class="saveFoot"><b style="color:#6f1831">Надежда Яковенко</b><br>Эксперт по загородной недвижимости<br><b>Telegram: @NadezhdaRealtor</b><br><span style="font-size:19px;color:#766d70">Подбор дома • проверка объекта • сопровождение сделки</span></div>
+</div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  const byId = (id) => document.getElementById(id);
+  const num = (id) => {
+    const el = byId(id);
+    return el ? (Number(el.value) || 0) : 0;
+  };
+  const money = (n) => Math.round(Number(n) || 0).toLocaleString('ru-RU') + ' ₽';
+
+  let lastResult = null;
+
+  function updateAreaCosts(){
+    const area = Math.max(0, num('area'));
+    const heat = byId('heat').value;
+    const energyPerM2 = heat === 'gas' ? 37.5 : (heat === 'electric' ? 75 : 60);
+    const reservePerM2 = 33.33;
+    byId('energy').value = Math.round(area * energyPerM2 / 100) * 100;
+    byId('reserve').value = Math.round(area * reservePerM2 / 100) * 100;
+  }
+
+  function calculate(){
+    const price = num('price');
+    const down = num('down');
+    const rate = num('rate');
+    const years = Math.max(1, num('years'));
+    const income = num('income');
+    const loan = Math.max(0, price - down);
+    const monthlyRate = rate / 100 / 12;
+    const months = years * 12;
+
+    let mortgage = 0;
+    if (loan > 0) {
+      if (monthlyRate > 0) {
+        const factor = Math.pow(1 + monthlyRate, months);
+        mortgage = loan * monthlyRate * factor / (factor - 1);
+      } else {
+        mortgage = loan / months;
+      }
+    }
+
+    const running = ['energy','water','septic','yard','reserve']
+      .reduce((sum, id) => sum + num(id), 0);
+    const total = mortgage + running;
+    const annual = total * 12;
+    const burden = income > 0 ? total / income * 100 : null;
+    const downPct = price > 0 ? down / price * 100 : 0;
+
+    byId('mortgage').textContent = money(mortgage) + ' / мес.';
+    byId('running').textContent = money(running) + ' / мес.';
+    byId('totalMonth').textContent = money(total) + ' / мес.';
+    byId('annual').textContent = money(annual) + ' / год';
+    byId('burden').textContent = burden === null ? '—' : burden.toFixed(1) + '%';
+
+    const comfort = byId('comfort');
+    if (burden === null) {
+      comfort.className = 'status warn';
+      comfort.textContent = 'Добавьте доход семьи, чтобы оценить нагрузку.';
+    } else if (burden <= 35) {
+      comfort.className = 'status ok';
+      comfort.textContent = '🟢 По введённым данным нагрузка выглядит умеренной. Но до задатка важно проверить сам объект и условия банка.';
+    } else if (burden <= 50) {
+      comfort.className = 'status warn';
+      comfort.textContent = '🟡 Существенная нагрузка на семейный бюджет. Стоит сравнить цену дома, размер взноса и реальные расходы на содержание.';
+    } else {
+      comfort.className = 'status bad';
+      comfort.textContent = '🔴 Высокая нагрузка по введённым данным. Лучше пересчитать бюджет или подобрать другой сценарий покупки.';
+    }
+
+    const msgs = [];
+    if (price <= 0) {
+      msgs.push('Укажите стоимость дома, чтобы проверить параметры покупки.');
+    } else if (downPct < 20.1) {
+      msgs.push('Первоначальный взнос сейчас составляет ' + downPct.toFixed(1) + '%. Для расчёта по программе заложите минимум 20,1%.');
+    } else {
+      msgs.push('Первоначальный взнос: ' + downPct.toFixed(1) + '%.');
+    }
+
+    if (byId('region').checked && loan > 6000000) {
+      const neededOwn = Math.max(0, price - 6000000);
+      msgs.push('Нужная сумма кредита ' + money(loan) + ' превышает льготный лимит 6 млн ₽. Чтобы уложиться только в льготную часть, собственные средства должны составить около ' + money(neededOwn) + '. Возможность комбинированной схемы нужно считать по конкретному банку.');
+    } else if (byId('region').checked) {
+      msgs.push('Нужная сумма кредита укладывается в льготный лимит 6 млн ₽. Это ещё не означает автоматическое одобрение конкретного объекта банком.');
+    }
+
+    byId('programCheck').innerHTML = msgs.join('<br><br>') + '<br><br><b>Перед задатком лучше проверить схему сделки. Напишите мне — помогу посчитать и подобрать подходящие дома.</b>';
+
+    lastResult = {price, down, loan, mortgage, running, total, annual, burden};
+    byId('sTotal').textContent = money(total);
+    byId('sPrice').textContent = money(price);
+    byId('sDown').textContent = money(down);
+    byId('sLoan').textContent = money(loan);
+    byId('sMortgage').textContent = money(mortgage);
+    byId('sRunning').textContent = money(running);
+    byId('sBurden').textContent = burden === null ? '—' : burden.toFixed(1) + '%';
+    return lastResult;
+  }
+
+  function roundedRect(ctx, x, y, w, h, r, fill, stroke){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+    ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+    ctx.lineTo(x+r,y+h); ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+    ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y); ctx.closePath();
+    if(fill){ctx.fillStyle=fill;ctx.fill();}
+    if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke();}
+  }
+
+  function downloadCard(){
+    const r = calculate();
+    try {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1080; canvas.height = 1350;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fbf8f2'; ctx.fillRect(0,0,1080,1350);
+
+      roundedRect(ctx, 55, 55, 970, 300, 30, '#5b1428');
+      ctx.fillStyle = '#ead9ae'; ctx.font = '700 24px Arial';
+      ctx.fillText('МОЙ РАСЧЁТ • СЕМЕЙНАЯ ИПОТЕКА', 105, 115);
+      ctx.fillStyle = '#ffffff'; ctx.font = '700 54px Arial';
+      ctx.fillText('Сколько будет стоить', 105, 190);
+      ctx.fillText('жизнь в моём доме?', 105, 255);
+      ctx.fillStyle = '#f1dfe4'; ctx.font = '28px Arial';
+      ctx.fillText('Ипотека + ежемесячное содержание', 105, 310);
+
+      ctx.fillStyle = '#766d70'; ctx.font = '24px Arial'; ctx.fillText('ПОЛНАЯ СТОИМОСТЬ ЖИЗНИ В ДОМЕ', 80, 430);
+      ctx.fillStyle = '#6f1831'; ctx.font = '700 68px Arial'; ctx.fillText(money(r.total) + ' / мес.', 80, 515);
+
+      const rows = [
+        ['Стоимость дома', money(r.price)],
+        ['Первоначальный взнос', money(r.down)],
+        ['Нужная сумма кредита', money(r.loan)],
+        ['Ипотечный платёж в месяц', money(r.mortgage)],
+        ['Содержание дома в месяц', money(r.running)],
+        ['Доля семейного дохода', r.burden === null ? '—' : r.burden.toFixed(1) + '%']
+      ];
+      let y = 610;
+      rows.forEach(([label,value]) => {
+        ctx.strokeStyle = '#e3d6d8'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(80,y+45); ctx.lineTo(1000,y+45); ctx.stroke();
+        ctx.fillStyle = '#4a4244'; ctx.font = '27px Arial'; ctx.fillText(label,80,y);
+        ctx.fillStyle = '#6f1831'; ctx.font = '700 27px Arial';
+        const tw = ctx.measureText(value).width; ctx.fillText(value,1000-tw,y);
+        y += 85;
+      });
+
+      roundedRect(ctx, 70, 1110, 940, 180, 24, '#fffaf0', '#c7a35a');
+      ctx.fillStyle = '#6f1831'; ctx.font = '700 30px Arial'; ctx.fillText('Надежда Яковенко',105,1165);
+      ctx.fillStyle = '#3b3335'; ctx.font = '25px Arial'; ctx.fillText('Эксперт по загородной недвижимости',105,1210);
+      ctx.font = '700 25px Arial'; ctx.fillText('Telegram: @NadezhdaRealtor',105,1255);
+
+      const link = document.createElement('a');
+      link.download = 'moi-raschet-doma-nadezhda-yakovenko.png';
+      link.href = canvas.toDataURL('image/png');
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    } catch (e) {
+      console.error(e);
+      alert('Не удалось сохранить картинку в этом браузере. Попробуйте открыть калькулятор в Safari или Chrome.');
+    }
+  }
+
+  byId('calcBtn').addEventListener('click', calculate);
+  byId('downloadBtn').addEventListener('click', downloadCard);
+
+  ['price','down','rate','years','income','energy','water','septic','yard','reserve'].forEach(id => {
+    byId(id).addEventListener('input', calculate);
+  });
+  byId('region').addEventListener('change', calculate);
+  byId('area').addEventListener('input', function(){ updateAreaCosts(); calculate(); });
+  byId('heat').addEventListener('change', function(){ updateAreaCosts(); calculate(); });
+
+  updateAreaCosts();
+  calculate();
+})();
+</script>
+</body></html>
